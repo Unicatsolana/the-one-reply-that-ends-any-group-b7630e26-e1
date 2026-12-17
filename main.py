@@ -16,22 +16,23 @@ def validate(text):
     return text
 
 
+def write_entry(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    return path
+
+
 def main():
     validate(ENTRY)
     out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "output"
     )
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        path = write_entry(out_dir)
     except OSError:
-        out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        path = write_entry(os.path.join(os.path.dirname(os.path.abspath(__file__)), "output"))
     print(path)
     print(ENTRY)
     print(len(ENTRY), "characters,", len(ENTRY.split()), "words")
